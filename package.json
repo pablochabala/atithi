@@ -1,0 +1,18 @@
+{
+  "name": "atithi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atithi Kitwe: QR code table ordering",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "reset-staff": "node scripts/reset-staff.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4"
+  }
+}

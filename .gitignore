@@ -1,0 +1,6 @@
+node_modules/
+data/
+test-data/
+.env
+qr-codes-for-testing
+videos

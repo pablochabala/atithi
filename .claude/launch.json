@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "atithi", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 3010 },
+    { "name": "atithi-test", "runtimeExecutable": "node", "runtimeArgs": ["server.js"], "env": { "PORT": "3077", "DATA_DIR": "test-data" }, "port": 3077 }
+  ]
+}

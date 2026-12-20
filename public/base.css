@@ -1,0 +1,89 @@
+/* Maroon, gold and cream, taken from the Atithi menu cover and the design mockup. The old variable names stay: --teal is the maroon accent, --metal the gold. */
+@font-face { font-family: 'Marcellus'; src: url('/fonts/marcellus-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('/fonts/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --page: #f8f0e1;
+  --panel: #fffaf2;
+  --raise: #f1e2c6;
+  --line: #e4d1ad;
+  --edge: #b99460;
+  --text: #2a1210;
+  --soft: #6d5246;
+  --teal: #8c1a2a;
+  --teal-deep: #6b0f1a;
+  --maroon: #6b0f1a;
+  --maroon-deep: #4a0911;
+  --cream: #fff6e6;
+  --metal: linear-gradient(105deg, #c99631, #f6dc8f 45%, #d6a746 80%);
+  --amber: #e7b54a;
+  --dark: #3a0910;
+  --bad: #b3261e;
+  --good: #2c7a4b;
+  --display: 'Marcellus', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1.03rem/1.5 'Figtree', system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1, h2 { font-family: var(--display); font-weight: 400; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { opacity: .5; cursor: default; }
+a { color: var(--teal); }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.brand { display: inline-flex; align-items: center; gap: .65rem; font: 400 1.45rem/1.05 var(--display); color: var(--text); letter-spacing: .06em; text-transform: uppercase; }
+.brand small { display: block; font: italic 400 .9rem/1.2 Georgia, serif; letter-spacing: 0; text-transform: none; color: var(--soft); }
+.brand img { width: 3.1rem; height: 3.1rem; border-radius: 50%; box-shadow: 0 0 0 2px var(--amber); }
+
+/* Table badge: a plate with a metal rim */
+.plate {
+  display: inline-grid; place-content: center; text-align: center; flex: none; line-height: 1;
+  width: var(--size, 4rem); aspect-ratio: 1; border-radius: 50%; color: var(--text);
+  border: calc(var(--size, 4rem) * .045) solid transparent;
+  background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--metal) border-box;
+}
+.plate small { display: block; font-size: .78rem; font-weight: 600; color: var(--soft); }
+.plate b { font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+.plate b.long { font-size: 1rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 3rem; padding: .55rem 1.5rem; border-radius: 3rem; font-weight: 650; text-decoration: none;
+  color: var(--text); background: rgb(107 15 26 / .04); box-shadow: inset 0 0 0 1px var(--edge);
+}
+.btn:hover { background: rgb(107 15 26 / .1); }
+.btn.main { background: var(--metal); color: var(--dark); box-shadow: none; }
+.btn.main:hover { filter: brightness(1.08); }
+.btn.blue { background: var(--maroon); color: var(--cream); box-shadow: none; }
+.btn.blue:hover { background: #821424; }
+.btn.wide { width: 100%; }
+.link { color: var(--teal); text-decoration: underline; text-underline-offset: .22em; padding: .65rem .25rem; min-height: 2.75rem; }
+.link.danger { color: var(--bad); }
+
+.field { display: block; margin-top: 1rem; }
+.field > span { display: block; font-weight: 600; margin-bottom: .35rem; }
+.field input, .field textarea, .field select {
+  width: 100%; min-height: 3rem; padding: .6rem .9rem; background: var(--panel); border: 1px solid var(--edge); border-radius: .8rem;
+}
+.field textarea { min-height: 4.5rem; resize: vertical; display: block; }
+.field small { color: var(--soft); font-size: .92rem; }
+.error { color: var(--bad); font-weight: 600; margin-top: .9rem; }
+.error:empty { display: none; }
+.hint { color: var(--soft); }
+.loading { padding: 4rem 1rem; text-align: center; color: var(--soft); }
+
+#toast {
+  position: fixed; z-index: 60; left: 50%; top: calc(1rem + env(safe-area-inset-top)); translate: -50% -200%;
+  width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.4rem; border-radius: 2rem;
+  background: var(--maroon-deep); color: var(--cream); font-weight: 650; visibility: hidden; transition: translate .2s, visibility .2s;
+}
+#toast.show { translate: -50% 0; visibility: visible; }
+#toast.bad { background: #a3261c; color: #fff; border-radius: 1rem; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
